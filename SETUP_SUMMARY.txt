@@ -1,0 +1,277 @@
+================================================================================
+TIGHTENING ANOMALY DETECTION - GITHUB ↔ DATABRICKS BUNDLE SETUP
+================================================================================
+
+✅ SETUP COMPLETE
+
+This project is now fully configured for syncing between GitHub and Databricks
+with a complete bundle infrastructure including automated jobs, scheduling, and
+GPU-accelerated processing.
+
+================================================================================
+📦 WHAT YOU GET
+================================================================================
+
+✓ GitHub Repository (odzkydw/Tightening)
+  - Complete source code and configuration
+  - Full git history and version control
+  - 6 commits with comprehensive documentation
+
+✓ Databricks Bundle
+  - Infrastructure as Code (IaC) with databricks.yml
+  - Automated job scheduling (Daily @ 2 AM UTC)
+  - GPU-accelerated PyTorch processing
+  - Delta Lake integration for results
+
+✓ Deployment Tools (3 methods to choose from)
+  1. PowerShell: deploy_to_databricks.ps1 (recommended for Windows)
+  2. Python: sync_bundle_to_databricks.py (cross-platform)
+  3. Databricks CLI: databricks bundle deploy (native CLI)
+
+✓ Documentation (6 comprehensive guides)
+  1. README.md - Project overview and features
+  2. QUICK_START.md - Quick reference card
+  3. DEPLOYMENT_GUIDE.md - Step-by-step deployment (THIS IS YOUR START)
+  4. BUNDLE_SETUP.md - Detailed bundle configuration
+  5. DATABRICKS_SYNC.md - All 4 sync methods explained
+  6. INTEGRATION_OVERVIEW.md - Architecture and system design
+
+================================================================================
+🚀 QUICK START (3 STEPS)
+================================================================================
+
+STEP 1: Configure Credentials
+  $ cp .env.example .env
+  # Edit .env with your Databricks details:
+  #   DATABRICKS_HOST=https://adb-...azuredatabricks.net
+  #   DATABRICKS_TOKEN=dapi...
+
+STEP 2: Deploy to Development
+  PowerShell:  .\deploy_to_databricks.ps1 -Environment dev
+  Python:      python sync_bundle_to_databricks.py --environment dev
+  CLI:         databricks bundle deploy --target dev
+
+STEP 3: Test in Databricks
+  1. Go to Databricks workspace
+  2. Workflows → Jobs → tightening-anomaly-detection-job
+  3. Click "Run Now"
+  4. Monitor execution and view results
+
+Expected time: ~5 minutes total
+
+================================================================================
+📂 PROJECT STRUCTURE
+================================================================================
+
+Tightening/
+├── 📄 Core Files
+│   ├── TN_AI.py                    Original anomaly detection script
+│   ├── databricks.yml              Bundle configuration (main)
+│   └── .env.example                Credentials template
+│
+├── 🚀 Deployment Tools
+│   ├── deploy_to_databricks.ps1    PowerShell deployment (RECOMMENDED)
+│   ├── sync_bundle_to_databricks.py Python bundle sync
+│   ├── sync_to_databricks.ps1      PowerShell file sync only
+│   └── sync_to_databricks.py       Python file sync only
+│
+├── 📚 Documentation
+│   ├── README.md                   Project overview
+│   ├── DEPLOYMENT_GUIDE.md         ⭐ START HERE
+│   ├── QUICK_START.md              Quick reference
+│   ├── BUNDLE_SETUP.md             Detailed setup
+│   ├── DATABRICKS_SYNC.md          Sync methods
+│   └── INTEGRATION_OVERVIEW.md     Architecture
+│
+├── 📦 Bundle Resources
+│   ├── src/
+│   │   ├── notebooks/TN_AI.py      Databricks notebook (enhanced)
+│   │   ├── jobs/                   Job definitions
+│   │   └── pipelines/              Reserved for future
+│   └── resources/
+│       └── init_scripts/           GPU cluster setup
+│
+└── 🔧 Configuration
+    ├── .gitignore                  Git ignore rules
+    └── [local only: .env]          Your credentials (git-ignored)
+
+================================================================================
+📋 FILES DEPLOYED TO DATABRICKS
+================================================================================
+
+After successful deployment, your Databricks workspace will contain:
+
+/Workspace/Bundles/tightening-anomaly-detection/
+├── notebooks/
+│   └── TN_AI.py                    Main anomaly detection
+├── jobs/
+│   └── tightening_anomaly_job.yml  Job schedule & configuration
+├── scripts/
+│   ├── TN_AI.py                    Standalone reference
+│   └── sync_to_databricks.py       Utility script
+└── config/
+    ├── databricks.yml              Bundle config
+    └── env.example                 Reference template
+
+Also created:
+- Automated job: "tightening-anomaly-detection-job"
+- Results table: "tightening_anomalies" (Delta Lake)
+- Cluster init script: PyTorch installation
+
+================================================================================
+⚙️ CONFIGURATION DETAILS
+================================================================================
+
+Job Execution:
+  - Schedule: Daily at 2 AM UTC (configurable cron expression)
+  - Cluster: GPU-accelerated (Standard_NC4as_T4_v3)
+  - Workers: 2 nodes
+  - Timeout: 1 hour per run
+  - Retries: 2 attempts on failure
+
+Data Processing:
+  - Input: Snowflake tables (ENT_TIGHTENING_ZG_*)
+  - Processing: PyTorch with GPU acceleration
+  - Output: Delta Lake table (tightening_anomalies)
+  - Detection: Cosine similarity > 0.9 threshold
+
+Notifications:
+  - Email on job failure
+  - Optional success notifications
+  - Configurable recipient list
+
+================================================================================
+🔒 SECURITY
+================================================================================
+
+✅ Credentials Protection
+  - .env file is git-ignored (secrets never committed)
+  - Use environment variables or config files
+  - Token passed only over HTTPS
+  - Rotate PAT annually
+
+✅ Best Practices
+  - Never share your Databricks token
+  - Share workspace URL only (without token)
+  - Use separate tokens for dev/prod
+  - Audit job access and execution logs
+  - Review cluster access permissions
+
+================================================================================
+📊 NEXT STEPS
+================================================================================
+
+1. IMMEDIATE (Now)
+   ☐ Read DEPLOYMENT_GUIDE.md
+   ☐ Configure .env with your credentials
+   ☐ Verify Databricks workspace access
+
+2. THIS WEEK
+   ☐ Deploy to development environment
+   ☐ Test job execution
+   ☐ Review anomaly detection results
+   ☐ Tune similarity threshold if needed
+
+3. NEXT WEEK
+   ☐ Configure email notifications
+   ☐ Deploy to production environment
+   ☐ Set up monitoring/alerting
+   ☐ Brief team members
+
+4. ONGOING
+   ☐ Monitor job execution (daily)
+   ☐ Review detected anomalies
+   ☐ Update notebook based on feedback
+   ☐ Rotate Databricks token (annually)
+
+================================================================================
+💡 TIPS & TRICKS
+================================================================================
+
+PowerShell Alias (Windows)
+  Set-Alias -Name deploy-dev -Value '.\deploy_to_databricks.ps1 -Environment dev'
+  deploy-dev  # Quick deployment
+
+Environment Variables (All Platforms)
+  $env:DATABRICKS_HOST = "https://..."
+  $env:DATABRICKS_TOKEN = "dapi..."
+  python sync_bundle_to_databricks.py
+
+Check Job Status
+  databricks jobs list-runs --job-id <JOB_ID>
+  databricks jobs get-output --run-id <RUN_ID>
+
+View Results in Databricks SQL
+  SELECT * FROM tightening_anomalies
+  WHERE claims_similarity > 0.95
+  ORDER BY claims_similarity DESC
+
+Modify Schedule
+  Edit: src/jobs/tightening_anomaly_job.yml
+  Change: quartz_cron_expression: "0 0 2 * * ?"
+  Redeploy: .\deploy_to_databricks.ps1 -Environment dev
+
+================================================================================
+❓ FREQUENTLY ASKED QUESTIONS
+================================================================================
+
+Q: What if I want to use a different cluster size?
+A: Edit src/jobs/tightening_anomaly_job.yml, change num_workers and node_type_id
+
+Q: How do I change the job schedule?
+A: Edit the quartz_cron_expression in the job YAML file
+
+Q: Can I test without deploying the full bundle?
+A: Yes, use sync_to_databricks.py or sync_to_databricks.ps1 for file-only upload
+
+Q: Where are the results stored?
+A: In Delta Lake table "tightening_anomalies" in your Databricks workspace
+
+Q: How do I monitor job execution?
+A: Databricks UI: Workflows → Jobs → Select job → Runs tab
+   Or CLI: databricks jobs list-runs --job-id <JOB_ID>
+
+Q: What if the job fails?
+A: Check email (if configured), view logs in Databricks UI, check cluster logs
+
+Q: How often should I commit changes?
+A: After any code/config changes: git add . && git commit -m "Description"
+
+Q: Can I use multiple environments?
+A: Yes, deploy to dev and prod using different targets in databricks.yml
+
+================================================================================
+📞 SUPPORT & DOCUMENTATION
+================================================================================
+
+Official Resources:
+  - Databricks Docs: https://docs.databricks.com
+  - Databricks Bundles: https://docs.databricks.com/en/dev-tools/bundles/
+  - Databricks CLI: https://docs.databricks.com/en/dev-tools/cli/
+  - PyTorch: https://pytorch.org/docs/
+
+This Project:
+  - GitHub: https://github.com/odzkydw/Tightening
+  - Start Guide: DEPLOYMENT_GUIDE.md
+  - Quick Ref: QUICK_START.md
+  - Architecture: INTEGRATION_OVERVIEW.md
+
+================================================================================
+✨ YOU'RE ALL SET!
+================================================================================
+
+Your Tightening Anomaly Detection project is ready to deploy!
+
+NEXT ACTION: Read DEPLOYMENT_GUIDE.md and follow Step 1 (Configure .env)
+
+Questions? Check the documentation or run:
+  python sync_bundle_to_databricks.py --help
+
+Good luck! 🚀
+
+================================================================================
+Repository: https://github.com/odzkydw/Tightening
+Created: 2026-12-14
+Bundle Version: 0.1.0
+Status: ✅ Ready for Deployment
+================================================================================
