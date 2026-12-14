@@ -1,0 +1,46 @@
+# This is a Declarative Automation Bundle definition for databricks_TN_analysis.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: databricks_TN_analysis
+  uuid: e16e7001-5ee1-4871-83de-6c4b45e791dc
+
+include:
+  - resources/*.yml
+
+artifacts:
+  python_artifact:
+    type: whl
+    build: uv build --wheel
+
+# Variable declarations. These variables are assigned in the dev/prod targets below.
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+
+targets:
+  dev:
+    # The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-5678659344564033.13.azuredatabricks.net?w=5678659344564033
+    variables:
+      catalog: hive_metastore
+      schema: ${workspace.current_user.short_name}
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-5678659344564033.13.azuredatabricks.net?w=5678659344564033
+      # We explicitly deploy to /Workspace/Users/odzkydw@inetpsa.com to make sure we only have a single copy.
+      root_path: /Workspace/Users/odzkydw@inetpsa.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: hive_metastore
+      schema: prod
+    permissions:
+      - user_name: odzkydw@inetpsa.com
+        level: CAN_MANAGE

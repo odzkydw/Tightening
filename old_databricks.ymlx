@@ -1,0 +1,31 @@
+  bundle:
+    name: tightening-anomaly-detection
+    description: Databricks bundle for Tightening (ZG) curve anomaly detection
+    version: 0.1.0
+    environment: dev
+
+  workspace:
+    host: "{{ env.DATABRICKS_HOST }}"
+    token: "{{ env.DATABRICKS_TOKEN }}"
+    root_path: "{{ env.DATABRICKS_ROOT_PATH | default('/Workspace/Bundles/tightening-anomaly-detection', false) }}"
+
+  target:
+    dev:
+      workspace:
+        host: "{{ env.DATABRICKS_HOST }}"
+        token: "{{ env.DATABRICKS_TOKEN }}"
+        root_path: "/Workspace/Bundles/tightening-anomaly-detection-dev"
+    prod:
+      workspace:
+        host: "{{ env.DATABRICKS_HOST }}"
+        token: "{{ env.DATABRICKS_TOKEN }}"
+        root_path: "/Workspace/Bundles/tightening-anomaly-detection-prod"
+
+  resources:
+    notebooks:
+      - path: src/notebooks
+        format: source
+    jobs:
+      - path: src/jobs
+    pipelines:
+      - path: src/pipelines

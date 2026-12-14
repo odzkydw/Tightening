@@ -1,0 +1,21 @@
+# The main pipeline for databricks_TN_analysis
+
+resources:
+  pipelines:
+    databricks_TN_analysis_etl:
+      name: databricks_TN_analysis_etl
+      # Catalog is required for serverless compute
+      catalog: main
+      schema: ${var.schema}
+      serverless: true
+      root_path: "../src/databricks_TN_analysis_etl"
+
+      libraries:
+        - glob:
+            include: ../src/databricks_TN_analysis_etl/transformations/**
+
+      environment:
+        dependencies:
+          # We include every dependency defined by pyproject.toml by defining an editable environment
+          # that points to the folder where pyproject.toml is deployed.
+          - --editable ${workspace.file_path}
