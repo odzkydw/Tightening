@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    tn_ai_daily:
+      name: TN_AI_daily_anomaly_detection
+
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: Europe/Budapest
+        pause_status: UNPAUSED
+
+      email_notifications:
+        on_success:
+          - balazs.nemeth@stellantis.com
+        on_failure:
+          - balazs.nemeth@stellantis.com
+
+      job_clusters:
+        - job_cluster_key: tn_ai_gpu_cluster
+          new_cluster:
+            spark_version: 15.4.x-gpu-ml-scala2.12
+            node_type_id: Standard_NC4as_T4_v3
+            num_workers: 1
+
+      tasks:
+        - task_key: run_tn_ai
+          job_cluster_key: tn_ai_gpu_cluster
+          spark_python_task:
+            python_file: ../TN_AI.py
+            source: WORKSPACE

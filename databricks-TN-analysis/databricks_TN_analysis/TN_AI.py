@@ -84,6 +84,11 @@ def to_unit_vectors(curves, mean, std):
  
  
 def main():
+    global spark
+    from pyspark.sql import SparkSession
+
+    spark = SparkSession.builder.getOrCreate()
+
     print("Betoltes: CLAIMS referenciatabla (ismert, csak utolag azonositott hibas meresek)...")
     claims_df = load_table(CLAIMS_TABLE)
     print(f"  CLAIMS: {len(claims_df)} sor")
